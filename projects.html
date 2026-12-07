@@ -34,34 +34,72 @@
       <p class="section-intro">Selected projects and experiments.</p>
     </section>
     <section class="projects-grid" aria-label="Projects">
-      <article class="project-card">
+      <article class="project-card" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open Logic Gates / Circuits project details" data-images="assets/images/project1.jpg">
         <p class="project-index">PROJECT_001</p>
         <div class="project-image-container">
           <img class="project-image" src="assets/images/project1.jpg" alt="Logic gates and hardware project" loading="lazy">
         </div>
         <h2>Logic Gates / Circuits</h2>
-        <p class="project-placeholder"><!-- TODO --> Add a short description of this course or hardware project.</p>
+        <p class="project-placeholder">A hands-on digital logic and hardware course project.</p>
         <ul class="tag-list" aria-label="Project tags"><li>Hardware</li><li>Course project</li></ul>
+        <div class="project-details" hidden>
+          <p><!-- TODO --> For a Principles of Information Systems course project at ADA University, I collaborated with a team to design, build, and demonstrate fundamental digital logic gates (NOT, AND, and OR) from scratch using a solderless breadboard, NPN transistors, resistors, LEDs, and pushbuttons. The project required us to manage lab scheduling, follow strict electrical safety protocols, assemble and test each circuit, and produce an edited explanatory video documenting the construction process and the logic behind each gate, giving me hands-on experience in hardware fundamentals, technical documentation, teamwork, and lab safety compliance.</p>
+        </div>
+        <!-- TODO: Add more local image paths, separated by |, to data-images for this project. -->
       </article>
-      <article class="project-card">
+      <article class="project-card" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open Hour of Code project details" data-images="assets/images/project2.jpg">
         <p class="project-index">PROJECT_002</p>
         <div class="project-image-container">
           <img class="project-image" src="assets/images/project2.jpg" alt="Hour of Code project" loading="lazy">
         </div>
         <h2>Hour of Code</h2>
-        <p class="project-placeholder"><!-- TODO --> Add a short description of your Hour of Code project.</p>
+        <p class="project-placeholder">An introduction to coding through a hands-on activity.</p>
         <ul class="tag-list" aria-label="Project tags"><li>Coding</li><li>Education</li></ul>
+        <div class="project-details" hidden>
+          <p><!-- TODO --> Add a detailed description of your Hour of Code project, your role, and what you learned.</p>
+        </div>
+        <!-- TODO: Add more local image paths, separated by |, to data-images for this project. -->
       </article>
-      <article class="project-card">
+      <article class="project-card" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open Robotics project details" data-images="assets/images/project3.jpg">
         <p class="project-index">PROJECT_003</p>
         <div class="project-image-container">
           <img class="project-image" src="assets/images/project3.jpg" alt="Robotics project" loading="lazy">
         </div>
         <h2>Robotics</h2>
-        <p class="project-placeholder"><!-- TODO --> Add a short description of your robotics project.</p>
+        <p class="project-placeholder">Exploring robotics, hardware, and engineering.</p>
         <ul class="tag-list" aria-label="Project tags"><li>Robotics</li><li>Engineering</li></ul>
+        <div class="project-details" hidden>
+          <p><!-- TODO --> Add a detailed description of your robotics project, your contribution, and its results.</p>
+        </div>
+        <!-- TODO: Add more local image paths, separated by |, to data-images for this project. -->
       </article>
     </section>
+
+    <dialog class="project-modal" data-project-modal aria-labelledby="project-modal-title" aria-describedby="project-modal-description">
+      <div class="project-modal-header">
+        <p><span class="terminal-prompt">portfolio@terminal:~$</span> ./project-details</p>
+        <button class="project-modal-close" type="button" aria-label="Close project details">×</button>
+      </div>
+      <div class="project-modal-content">
+        <section class="project-slider" aria-label="Project image gallery">
+          <div class="project-slider-stage">
+            <img class="project-slider-image" data-slider-image src="" alt="">
+            <button class="slider-button slider-previous" type="button" data-slider-previous aria-label="Previous image">‹</button>
+            <button class="slider-button slider-next" type="button" data-slider-next aria-label="Next image">›</button>
+          </div>
+          <div class="project-slider-footer">
+            <div class="slider-dots" data-slider-dots role="group" aria-label="Choose image"></div>
+            <p class="slider-count" data-slider-count aria-live="polite"></p>
+          </div>
+        </section>
+        <section class="project-modal-details">
+          <p class="project-index">PROJECT DETAILS</p>
+          <h2 id="project-modal-title" data-modal-title></h2>
+          <p id="project-modal-description" class="project-modal-description" data-modal-description></p>
+          <ul class="tag-list" data-modal-tags aria-label="Project tags"></ul>
+        </section>
+      </div>
+    </dialog>
   </main>
 
   <footer class="site-footer">

@@ -1,5 +1,148 @@
 "use strict";
 
+function initializeProjectModal() {
+  const dialog = document.querySelector("[data-project-modal]");
+  const cards = Array.from(document.querySelectorAll(".project-card"));
+
+  if (!dialog || typeof dialog.showModal !== "function" || cards.length === 0) {
+    return;
+  }
+
+  const titleElement = dialog.querySelector("[data-modal-title]");
+  const descriptionElement = dialog.querySelector("[data-modal-description]");
+  const tagsElement = dialog.querySelector("[data-modal-tags]");
+  const imageElement = dialog.querySelector("[data-slider-image]");
+  const previousButton = dialog.querySelector("[data-slider-previous]");
+  const nextButton = dialog.querySelector("[data-slider-next]");
+  const dotsElement = dialog.querySelector("[data-slider-dots]");
+  const countElement = dialog.querySelector("[data-slider-count]");
+  const closeButton = dialog.querySelector(".project-modal-close");
+
+  if (
+    !titleElement ||
+    !descriptionElement ||
+    !tagsElement ||
+    !imageElement ||
+    !previousButton ||
+    !nextButton ||
+    !dotsElement ||
+    !countElement ||
+    !closeButton
+  ) {
+    console.error("Project modal is missing required content or controls.");
+    return;
+  }
+
+  let activeCard = null;
+  let activeImages = [];
+  let activeIndex = 0;
+
+  function renderImage(direction) {
+    const imagePath = activeImages[activeIndex];
+    imageElement.src = imagePath;
+    imageElement.alt = `${titleElement.textContent}, image ${activeIndex + 1} of ${activeImages.length}`;
+    imageElement.dataset.direction = direction;
+    imageElement.classList.remove("is-entering");
+    void imageElement.offsetWidth;
+    imageElement.classList.add("is-entering");
+    countElement.textContent = `${activeIndex + 1} / ${activeImages.length}`;
+    previousButton.disabled = activeImages.length < 2;
+    nextButton.disabled = activeImages.length < 2;
+    dotsElement.hidden = activeImages.length < 2;
+
+    dotsElement.replaceChildren();
+    activeImages.forEach((_, index) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "slider-dot";
+      dot.setAttribute("aria-label", `Show image ${index + 1}`);
+      dot.setAttribute("aria-current", String(index === activeIndex));
+      dot.addEventListener("click", () => {
+        const slideDirection = index < activeIndex ? "previous" : "next";
+        activeIndex = index;
+        renderImage(slideDirection);
+      });
+      dotsElement.append(dot);
+    });
+  }
+
+  function moveSlide(direction) {
+    if (activeImages.length < 2) {
+      return;
+    }
+
+    activeIndex = (activeIndex + direction + activeImages.length) % activeImages.length;
+    renderImage(direction > 0 ? "next" : "previous");
+  }
+
+  function openProject(card) {
+    const title = card.querySelector("h2");
+    const description = card.querySelector(".project-details p");
+    const imageList = card.dataset.images || "";
+    const fallbackImage = card.querySelector(".project-image");
+    activeImages = imageList
+      .split("|")
+      .map((path) => path.trim())
+      .filter(Boolean);
+
+    if (activeImages.length === 0 && fallbackImage) {
+      const fallbackPath = fallbackImage.getAttribute("src");
+      if (fallbackPath) {
+        activeImages.push(fallbackPath);
+      }
+    }
+
+    if (!title || !description || activeImages.length === 0) {
+      console.error("Project card is missing its title, detailed description, or images.");
+      return;
+    }
+
+    activeCard = card;
+    activeIndex = 0;
+    titleElement.textContent = title.textContent.trim();
+    descriptionElement.textContent = description.textContent.trim();
+    tagsElement.replaceChildren(
+      ...Array.from(card.querySelectorAll(".tag-list li"), (tag) => tag.cloneNode(true)),
+    );
+    renderImage("next");
+    dialog.showModal();
+  }
+
+  cards.forEach((card) => {
+    card.addEventListener("click", () => openProject(card));
+    card.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openProject(card);
+      }
+    });
+  });
+
+  previousButton.addEventListener("click", () => moveSlide(-1));
+  nextButton.addEventListener("click", () => moveSlide(1));
+  closeButton.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) {
+      dialog.close();
+    }
+  });
+  dialog.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      dialog.close();
+    } else if (event.key === "ArrowLeft") {
+      moveSlide(-1);
+    } else if (event.key === "ArrowRight") {
+      moveSlide(1);
+    }
+  });
+  dialog.addEventListener("close", () => {
+    if (activeCard) {
+      activeCard.focus();
+    }
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   const navToggle = document.querySelector(".nav-toggle");
   const navLinks = document.querySelector(".nav-links");
@@ -59,4 +202,6 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
   }
+
+  initializeProjectModal();
 });
