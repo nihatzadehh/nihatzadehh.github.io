@@ -1,5 +1,71 @@
 "use strict";
 
+if ("scrollRestoration" in window.history) {
+  window.history.scrollRestoration = "manual";
+}
+
+function resetPageScroll() {
+  if (window.location.hash) {
+    window.history.replaceState(
+      null,
+      "",
+      `${window.location.pathname}${window.location.search}`,
+    );
+  }
+  window.scrollTo(0, 0);
+}
+
+function initializeSectionScrollSpy() {
+  const sections = Array.from(document.querySelectorAll(".spa-section[id]"));
+  const sectionLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+
+  if (sections.length === 0 || sectionLinks.length === 0) {
+    return;
+  }
+
+  function updateActiveSection() {
+    let activeSectionId = "home";
+
+    if (window.scrollY >= 100) {
+      const viewportAnchor = window.scrollY + window.innerHeight * 0.35;
+      sections.forEach((section) => {
+        const documentTop = section.getBoundingClientRect().top + window.scrollY;
+        if (documentTop <= viewportAnchor) {
+          activeSectionId = section.id;
+        }
+      });
+    }
+
+    sectionLinks.forEach((link) => {
+      const isActive = link.getAttribute("href") === `#${activeSectionId}`;
+      link.classList.toggle("active", isActive);
+      if (isActive) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  let updateScheduled = false;
+  function scheduleActiveSectionUpdate() {
+    if (updateScheduled) {
+      return;
+    }
+
+    updateScheduled = true;
+    window.requestAnimationFrame(() => {
+      updateActiveSection();
+      updateScheduled = false;
+    });
+  }
+
+  updateActiveSection();
+  window.addEventListener("scroll", scheduleActiveSectionUpdate, { passive: true });
+  window.addEventListener("resize", scheduleActiveSectionUpdate);
+  window.addEventListener("hashchange", scheduleActiveSectionUpdate);
+}
+
 function initializeProjectModal() {
   const dialog = document.querySelector("[data-project-modal]");
   const cards = Array.from(document.querySelectorAll(".project-card"));
@@ -144,6 +210,9 @@ function initializeProjectModal() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  resetPageScroll();
+  initializeSectionScrollSpy();
+
   document.querySelectorAll('a[href="#home"]').forEach((link) => {
     link.addEventListener("click", (event) => {
       event.preventDefault();
@@ -214,4 +283,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   initializeProjectModal();
+});
+
+window.addEventListener("beforeunload", () => {
+  window.scrollTo(0, 0);
 });
