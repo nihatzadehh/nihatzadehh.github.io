@@ -144,6 +144,16 @@ function initializeProjectModal() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll('a[href="#home"]').forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      if (window.location.hash !== "#home") {
+        window.history.pushState(null, "", "#home");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+
   const navToggle = document.querySelector(".nav-toggle");
   const navLinks = document.querySelector(".nav-links");
 

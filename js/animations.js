@@ -3,10 +3,43 @@
 document.documentElement.classList.add("has-animations");
 
 document.addEventListener("DOMContentLoaded", () => {
+  const hero = document.querySelector(".hero");
   const revealElements = Array.from(document.querySelectorAll("[data-reveal]"));
   const sections = Array.from(document.querySelectorAll(".spa-section[id]"));
   const sectionLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (hero && !prefersReducedMotion) {
+    let pointerFrame = 0;
+    let pointerPosition = null;
+
+    hero.addEventListener("pointermove", (event) => {
+      if (event.pointerType === "touch") {
+        return;
+      }
+
+      pointerPosition = { x: event.clientX, y: event.clientY };
+      if (pointerFrame) {
+        return;
+      }
+
+      pointerFrame = window.requestAnimationFrame(() => {
+        const bounds = hero.getBoundingClientRect();
+        hero.style.setProperty("--mouse-x", `${pointerPosition.x - bounds.left}px`);
+        hero.style.setProperty("--mouse-y", `${pointerPosition.y - bounds.top}px`);
+        hero.classList.add("has-pointer-spotlight");
+        pointerFrame = 0;
+      });
+    }, { passive: true });
+
+    hero.addEventListener("pointerleave", () => {
+      if (pointerFrame) {
+        window.cancelAnimationFrame(pointerFrame);
+        pointerFrame = 0;
+      }
+      hero.classList.remove("has-pointer-spotlight");
+    });
+  }
 
   function setActiveSection(id) {
     sectionLinks.forEach((link) => {
