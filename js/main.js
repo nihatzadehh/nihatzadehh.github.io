@@ -76,7 +76,7 @@ function initializeProjectModal() {
   }
 
   function openProject(card) {
-    const title = card.querySelector("h2");
+    const title = card.querySelector("h2, h3");
     const description = card.querySelector(".project-details p");
     const imageList = card.dataset.images || "";
     const fallbackImage = card.querySelector(".project-image");
