@@ -66,6 +66,57 @@ function initializeSectionScrollSpy() {
   window.addEventListener("hashchange", scheduleActiveSectionUpdate);
 }
 
+function initializeMobileStickyFallback() {
+  const hero = document.querySelector("#home");
+
+  if (!hero) {
+    return;
+  }
+
+  const mobileViewport = window.matchMedia("(max-width: 768px)");
+  let appliedOffset = 0;
+  let frameRequested = false;
+
+  function updateHeroPosition() {
+    frameRequested = false;
+
+    if (!mobileViewport.matches) {
+      if (appliedOffset !== 0) {
+        hero.style.removeProperty("transform");
+        appliedOffset = 0;
+      }
+      return;
+    }
+
+    const naturalTop = hero.getBoundingClientRect().top - appliedOffset;
+    const nextOffset = Math.max(0, -naturalTop);
+
+    if (nextOffset === appliedOffset) {
+      return;
+    }
+
+    if (nextOffset === 0) {
+      hero.style.removeProperty("transform");
+    } else {
+      hero.style.transform = `translateY(${nextOffset}px)`;
+    }
+    appliedOffset = nextOffset;
+  }
+
+  function scheduleHeroPositionUpdate() {
+    if (frameRequested) {
+      return;
+    }
+
+    frameRequested = true;
+    window.requestAnimationFrame(updateHeroPosition);
+  }
+
+  scheduleHeroPositionUpdate();
+  window.addEventListener("scroll", scheduleHeroPositionUpdate, { passive: true });
+  window.addEventListener("resize", scheduleHeroPositionUpdate);
+}
+
 function initializeProjectModal() {
   const dialog = document.querySelector("[data-project-modal]");
   const cards = Array.from(document.querySelectorAll(".project-card"));
@@ -211,6 +262,7 @@ function initializeProjectModal() {
 
 document.addEventListener("DOMContentLoaded", () => {
   resetPageScroll();
+  initializeMobileStickyFallback();
   initializeSectionScrollSpy();
 
   document.querySelectorAll('a[href="#home"]').forEach((link) => {
