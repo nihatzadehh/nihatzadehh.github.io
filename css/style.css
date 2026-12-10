@@ -2,6 +2,7 @@
   color-scheme: dark;
   --header-height: 76px;
   --color-bg: #0b1014;
+  --bg-color: var(--color-bg);
   --color-surface: #11191f;
   --color-surface-raised: #172229;
   --color-border: #26363d;
@@ -54,7 +55,7 @@ button:focus-visible {
 
 .site-header {
   position: sticky;
-  z-index: 20;
+  z-index: 100;
   top: 0;
   background: rgb(11 16 20 / 92%);
   backdrop-filter: blur(14px);
@@ -195,11 +196,23 @@ button:focus-visible {
 }
 
 .hero {
-  padding-block: 84px 96px;
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  padding-block: clamp(1.5rem, 5vh, 4rem);
 }
 
-.spa-section {
-  scroll-margin-top: calc(var(--header-height) + 1rem);
+.content-sheet {
+  position: relative;
+  z-index: 2;
+  overflow-x: clip;
+  border-top: 1px solid rgba(52, 211, 153, 0.2);
+  border-radius: 24px 24px 0 0;
+  background-color: var(--bg-color, #0b0f14);
+  box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.85);
 }
 
 .reveal {
@@ -1059,16 +1072,18 @@ html.has-animations .reveal.is-visible {
   }
 
   .hero {
-    min-height: auto;
-    padding-block: 84px 60px;
+    min-height: 100vh;
+    padding-block: clamp(1rem, 4vh, 2rem);
   }
 
   .profile-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(150px, 0.72fr) minmax(0, 1.28fr);
+    gap: 1rem;
+    padding: 1rem;
   }
 
   .profile-photo-frame {
-    width: min(100%, 300px);
+    width: min(100%, 190px);
   }
 
   .page-main {
@@ -1103,8 +1118,34 @@ html.has-animations .reveal.is-visible {
 }
 
 @media (max-width: 520px) {
+  .profile-card {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 0.75rem;
+  }
+
+  .profile-photo-frame {
+    width: min(130px, 55%);
+  }
+
+  .profile-card-content {
+    width: 100%;
+  }
+
+  .profile-card h1 {
+    margin-block: 0.8rem;
+    font-size: clamp(2rem, 9vw, 2.6rem);
+  }
+
+  .hero-copy {
+    margin-block: 0.7rem;
+    font-size: 0.98rem;
+    line-height: 1.45;
+  }
+
   .hero-actions {
     align-items: center;
+    margin-top: 1rem;
   }
 
   .quest-grid,
