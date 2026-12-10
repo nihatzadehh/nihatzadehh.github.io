@@ -177,6 +177,10 @@ document.addEventListener("DOMContentLoaded", () => {
       `Location: ${TERMINAL_CONFIG.location}`,
     ];
 
+    if (window.matchMedia("(max-width: 480px)").matches) {
+      return `${art.join("\n")}\n\n${details.join("\n")}`;
+    }
+
     return Array.from({ length: Math.max(art.length, details.length) }, (_, index) =>
       `${(art[index] || "").padEnd(25)}${details[index] || ""}`,
     ).join("\n");

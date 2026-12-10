@@ -1110,18 +1110,44 @@ html.has-animations .reveal.is-visible {
   clip-path: inset(50%);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 768px) {
   :root {
     --header-height: 68px;
   }
 
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  #about,
+  #projects {
+    scroll-margin-top: 76px;
+  }
+
   .site-header {
     top: 12px;
-    padding: 8px 14px;
+    max-width: calc(100vw - 24px);
+    padding: 8px 12px;
   }
 
   .site-nav {
     gap: 0.75rem;
+  }
+
+  .nav-links {
+    gap: 0.15rem;
+  }
+
+  .nav-links a {
+    padding-inline: 0.3rem;
+    font-size: 0.8rem;
+  }
+
+  .availability {
+    display: inline-flex;
+    gap: 0;
+    font-size: 0;
   }
 
   .container {
@@ -1129,8 +1155,25 @@ html.has-animations .reveal.is-visible {
   }
 
   .hero {
-    min-height: 100vh;
-    padding-block: clamp(1rem, 4vh, 2rem);
+    position: relative;
+    min-height: auto;
+    padding-top: 90px;
+    padding-bottom: 3rem;
+  }
+
+  .terminal-output {
+    max-height: 240px;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .terminal-input {
+    font-size: 16px;
+  }
+
+  .content-sheet {
+    border-radius: 16px 16px 0 0;
   }
 
   .profile-card {
@@ -1166,7 +1209,7 @@ html.has-animations .reveal.is-visible {
 
   .quest-grid,
   .projects-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
   }
 
   .project-modal-content {
@@ -1193,12 +1236,12 @@ html.has-animations .reveal.is-visible {
   }
 
   .nav-links a {
-    padding-inline: 0.25rem;
-    font-size: 0.7rem;
+    padding-inline: 0.18rem;
+    font-size: 0.8rem;
   }
 
   .availability {
-    display: none;
+    display: inline-flex;
   }
 
   .profile-card {
@@ -1251,6 +1294,20 @@ html.has-animations .reveal.is-visible {
     flex-direction: column;
     justify-content: center;
     padding-block: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .availability {
+    display: none;
+  }
+
+  .terminal-neofetch {
+    width: 100%;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    font-size: 0.68rem;
   }
 }
 
