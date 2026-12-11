@@ -72,19 +72,87 @@
           <div class="terminal-top"><span></span><span></span><span></span><span class="terminal-label">background.log</span></div>
           <p class="terminal-command"><span class="terminal-prompt">nihat@portfolio:~$</span> cat background-education.txt</p>
           <h3>Background <span class="accent-text">/</span> Education</h3>
-          <p class="terminal-placeholder"><!-- TODO: Replace with my real info --> Add your background and education details.</p>
+          <div class="education-timeline" aria-label="Education timeline">
+            <article class="timeline-entry">
+              <time class="timeline-year" datetime="2025/2030">[2025 - 2030]</time>
+              <div class="timeline-content">
+                <p class="timeline-title">ADA University <span class="timeline-status">ACTIVE</span></p>
+                <p>B.Sc. in Computer Engineering <span aria-hidden="true">•</span> Baku, Azerbaijan</p>
+              </div>
+            </article>
+            <article class="timeline-entry">
+              <time class="timeline-year" datetime="2025/2026">[2025 - 2026]</time>
+              <div class="timeline-content">
+                <p class="timeline-title">Holberton School Azerbaijan</p>
+                <p>Cybersecurity &amp; Systems Engineering Programme</p>
+              </div>
+            </article>
+            <article class="timeline-entry">
+              <time class="timeline-year" datetime="2014/2025">[2014 - 2025]</time>
+              <div class="timeline-content">
+                <p class="timeline-title">Bilajari School No. 284</p>
+                <p>Secondary Education</p>
+              </div>
+            </article>
+          </div>
         </article>
         <article class="terminal-panel reveal" data-reveal="up" style="--reveal-delay: 160ms">
           <div class="terminal-top"><span></span><span></span><span></span><span class="terminal-label">skills.conf</span></div>
           <p class="terminal-command"><span class="terminal-prompt">nihat@portfolio:~$</span> list technical-skills</p>
           <h3>Technical <span class="accent-text">Skills</span></h3>
-          <p class="terminal-placeholder"><!-- TODO: Replace with my real info --> Add your tools, languages, and technologies.</p>
+          <div class="skills-config" aria-label="Technical skills configuration">
+            <section class="skill-section">
+              <h4>[programming]</h4>
+              <ul class="skill-tags" aria-label="Programming skills">
+                <li>C</li><li>Python</li><li>Go</li><li>Bash</li><li>JavaScript</li><li>SQL</li>
+              </ul>
+            </section>
+            <section class="skill-section">
+              <h4>[networking_firewalls]</h4>
+              <ul class="skill-tags" aria-label="Networking and firewall skills">
+                <li>OSI &amp; TCP/IP</li><li>Routing &amp; Switching</li><li>VLANs &amp; Subnetting</li><li>DNS / DHCP / NAT</li><li>pfSense &amp; iptables</li>
+              </ul>
+            </section>
+            <section class="skill-section">
+              <h4>[systems_infra]</h4>
+              <ul class="skill-tags" aria-label="Systems and infrastructure skills">
+                <li>Linux (Ubuntu / Red Hat)</li><li>Active Directory &amp; GPO</li><li>Windows Server</li><li>Git</li>
+              </ul>
+            </section>
+            <section class="skill-section">
+              <h4>[devops_security]</h4>
+              <ul class="skill-tags" aria-label="DevOps and security skills">
+                <li>Docker &amp; Kubernetes</li><li>Ansible</li><li>CI/CD Pipelines</li><li>OWASP Top 10</li><li>Wireshark &amp; Nmap</li>
+              </ul>
+            </section>
+          </div>
         </article>
         <article class="terminal-panel reveal" data-reveal="right" style="--reveal-delay: 240ms">
           <div class="terminal-top"><span></span><span></span><span></span><span class="terminal-label">activities.log</span></div>
           <p class="terminal-command"><span class="terminal-prompt">nihat@portfolio:~$</span> cat activities-hackathons.txt</p>
           <h3>Activities <span class="accent-text">/</span> Hackathons</h3>
-          <p class="terminal-placeholder"><!-- TODO: Replace with my real info --> Add activities, events, and hackathon highlights.</p>
+          <div class="activity-log" aria-label="Projects, hackathons, and labs">
+            <article class="activity-entry">
+              <p><span class="log-tag log-project">[PROJECT]</span> <strong>Go Reverse Proxy &amp; Load Balancer</strong></p>
+              <p>High-performance HTTP reverse proxy and load balancer built in Go with Round-Robin/Least-Connections routing, health checks, and rate limiting.</p>
+            </article>
+            <article class="activity-entry">
+              <p><span class="log-tag log-project">[PROJECT]</span> <strong>Network Socket Programming Guidebook</strong></p>
+              <p>Low-level networking guidebook and codebase covering TCP/UDP sockets, multi-client server architectures, and non-blocking I/O in C and Python.</p>
+            </article>
+            <article class="activity-entry">
+              <p><span class="log-tag log-hackathon">[HACKATHON]</span> <strong>Holberton School AI for Cyber Hackathon</strong></p>
+              <p>Built security-focused prototypes under rapid hackathon constraints.</p>
+            </article>
+            <article class="activity-entry">
+              <p><span class="log-tag log-ad-lab">[AD_LAB]</span> <strong>Active Directory &amp; Domain Security Lab</strong></p>
+              <p>Configured multi-tier AD DS environments, GPO hardening, RBAC, and internal defense scenarios.</p>
+            </article>
+            <article class="activity-entry">
+              <p><span class="log-tag log-net-lab">[NET_LAB]</span> <strong>pfSense &amp; Cisco Packet Tracer Labs</strong></p>
+              <p>Designed segmented VLAN topologies, inter-VLAN routing, NAT rules, and stateful firewall policies.</p>
+            </article>
+          </div>
         </article>
       </div>
 
@@ -106,21 +174,21 @@
             <h4>Curiosity</h4>
             <p class="quest-summary">Every path starts with a question.</p>
             <button class="quest-button" type="button" aria-expanded="false">Unlock checkpoint <span aria-hidden="true">+</span></button>
-            <p class="quest-detail" hidden><!-- TODO: Replace with my real info --> Add what sparked your interest in technology.</p>
+            <p class="quest-detail" hidden>When I was 11, one of us asked why we didn't make our own game instead of playing from morning till night with my cousin while chatting. Then we started googling it and found out that game development is more than drag-and-drop and requires programming too. Then I started learning C# for Unity. In reality, I didn't really stick with game development for long, but learning C# pulled me into the tech ecosystem, where I later got into Linux, cybersecurity, and networking.</p>
           </article>
           <article class="quest-card reveal" data-reveal="up" style="--reveal-delay: 160ms">
             <p class="quest-number">CHECKPOINT 02</p>
             <h4>Craft</h4>
-            <p class="quest-summary">Turning ideas into useful things.</p>
+            <p class="quest-summary">Learning how things work under the hood.</p>
             <button class="quest-button" type="button" aria-expanded="false">Unlock checkpoint <span aria-hidden="true">+</span></button>
-            <p class="quest-detail" hidden><!-- TODO: Replace with my real info --> Add a role, course, or skill you are proud of.</p>
+            <p class="quest-detail" hidden>Moving from curiosity to craft meant getting my hands dirty with how systems actually work under the hood. I haven't shipped a big finished product yet, and that's fine—for now, my craft is built through Linux environments, networking and firewall labs, hackathons, and writing small scripts or experiments in C, Python, and Go to test, break, and understand things in practice.</p>
           </article>
           <article class="quest-card reveal" data-reveal="right" style="--reveal-delay: 240ms">
             <p class="quest-number">CHECKPOINT 03</p>
             <h4>Next horizon</h4>
             <p class="quest-summary">The story is still being written.</p>
             <button class="quest-button" type="button" aria-expanded="false">Unlock checkpoint <span aria-hidden="true">+</span></button>
-            <p class="quest-detail" hidden><!-- TODO: Replace with my real info --> Add what you are learning or building next.</p>
+            <p class="quest-detail" hidden>Looking ahead, I want to turn those foundations into real, useful solutions at the intersection of infrastructure, cybersecurity, and AI. Rather than treating them as separate fields, my goal is to build resilient systems where automation and intelligence make infrastructure both smarter and harder to break—while keeping learning, shipping real projects, and growing as an engineer.</p>
           </article>
         </div>
         <p class="quest-complete" data-quest-complete hidden>Quest complete. Thanks for exploring!</p>
@@ -139,40 +207,40 @@
         <p class="section-intro">Selected projects and experiments.</p>
       </div>
       <div class="projects-grid" aria-label="Projects">
-        <article class="project-card reveal" data-reveal="left" style="--reveal-delay: 80ms" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open Project 1: Logic Gates / Circuits details" data-images="assets/images/project1.jpg">
+        <article class="project-card reveal" data-reveal="left" style="--reveal-delay: 80ms" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open Project 1: Logic Gates / Circuits details" data-images="assets/images/project1.jpg" data-youtube="https://youtu.be/R4L-VfKTRec?si=0K5RZLc3018qreRs">
           <p class="project-index">PROJECT_001</p>
           <div class="project-image-container">
             <img class="project-image" src="assets/images/project1.jpg" alt="Logic gates and hardware project" loading="lazy">
           </div>
           <h3>Project 1: Logic Gates / Circuits</h3>
-          <p class="project-placeholder"><!-- TODO: Replace with my real info --> Add a short description of this hardware project.</p>
+          <p class="project-placeholder">We learned about logic gates such as NOT, AND, OR, and XOR, as well as circuit elements like transistors, and at the end we built each gate on a mini breadboard while recording the process and uploaded it to YouTube.</p>
           <ul class="tag-list" aria-label="Project tags"><li>Hardware</li><li>Course project</li></ul>
           <div class="project-details" hidden>
-            <p><!-- TODO: Replace with my real info --> For a Principles of Information Systems course project at ADA University, I collaborated with a team to design, build, and demonstrate fundamental digital logic gates (NOT, AND, and OR) from scratch using a solderless breadboard, NPN transistors, resistors, LEDs, and pushbuttons. The project required us to manage lab scheduling, follow strict electrical safety protocols, assemble and test each circuit, and produce an edited explanatory video documenting the construction process and the logic behind each gate, giving me hands-on experience in hardware fundamentals, technical documentation, teamwork, and lab safety compliance.</p>
+            <p>We learned about logic gates such as NOT, AND, OR, and XOR, as well as circuit elements like transistors, and at the end we built each gate on a mini breadboard while recording the process and uploaded it to YouTube.</p>
           </div>
         </article>
-        <article class="project-card reveal" data-reveal="up" style="--reveal-delay: 160ms" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open Project 2: Hour of Code details" data-images="assets/images/project2.jpg">
+        <article class="project-card reveal" data-reveal="up" style="--reveal-delay: 160ms" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open Project 2: Hour of Code details" data-images="assets/images/project2.jpg" data-youtube="https://youtu.be/i5em0Go1DGE?si=pAkgS_jqF89rri8p">
           <p class="project-index">PROJECT_002</p>
           <div class="project-image-container">
             <img class="project-image" src="assets/images/project2.jpg" alt="Hour of Code project" loading="lazy">
           </div>
           <h3>Project 2: Hour of Code</h3>
-          <p class="project-placeholder"><!-- TODO: Replace with my real info --> Add a short description of your Hour of Code project.</p>
+          <p class="project-placeholder">We were required to visit a middle school and teach the material introduced in our course. We explained to 6th-grade students what AI really is and how it works, and built a project in Microsoft Bug Arena to help them form a practical insight.</p>
           <ul class="tag-list" aria-label="Project tags"><li>Coding</li><li>Education</li></ul>
           <div class="project-details" hidden>
-            <p><!-- TODO: Replace with my real info --> Add a detailed description of your Hour of Code project, your role, and what you learned.</p>
+            <p>We were required to visit a middle school and teach the material introduced in our course. We explained to 6th-grade students what AI really is and how it works, and built a project in Microsoft Bug Arena to help them form a practical insight.</p>
           </div>
         </article>
-        <article class="project-card reveal" data-reveal="right" style="--reveal-delay: 240ms" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open Project 3: Robotics details" data-images="assets/images/project3.jpg">
+        <article class="project-card reveal" data-reveal="right" style="--reveal-delay: 240ms" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open Project 3: Robotics details" data-images="assets/images/project3.jpg" data-youtube="https://youtu.be/eXMsBifDjJ4?si=XS45bBvujIC0uDlo">
           <p class="project-index">PROJECT_003</p>
           <div class="project-image-container">
             <img class="project-image" src="assets/images/project3.jpg" alt="Robotics project" loading="lazy">
           </div>
           <h3>Project 3: Robotics</h3>
-          <p class="project-placeholder"><!-- TODO: Replace with my real info --> Add a short description of your robotics project.</p>
+          <p class="project-placeholder">We had to program a robot to follow a black line on the ground. We used a LEGO Mindstorms EV3 brick for this project and wrote JavaScript code to follow the black line using light sensors with a bang-bang algorithm.</p>
           <ul class="tag-list" aria-label="Project tags"><li>Robotics</li><li>Engineering</li></ul>
           <div class="project-details" hidden>
-            <p><!-- TODO: Replace with my real info --> Add a detailed description of your robotics project, your contribution, and its results.</p>
+            <p>We had to program a robot to follow a black line on the ground. We used a LEGO Mindstorms EV3 brick for this project and wrote JavaScript code to follow the black line using light sensors with a bang-bang algorithm.</p>
           </div>
         </article>
       </div>
@@ -199,6 +267,9 @@
             <h3 id="project-modal-title" data-modal-title></h3>
             <p id="project-modal-description" class="project-modal-description" data-modal-description></p>
             <ul class="tag-list" data-modal-tags aria-label="Project tags"></ul>
+            <a class="youtube-link" data-modal-youtube href="#" target="_blank" rel="noopener noreferrer">
+              <span aria-hidden="true">▶</span> Watch on YouTube
+            </a>
           </section>
         </div>
       </dialog>

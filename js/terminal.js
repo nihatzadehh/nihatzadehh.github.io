@@ -3,17 +3,25 @@
 const TERMINAL_CONFIG = {
   user: "visitor",
   host: "nihat",
-  bio: "Nihat Mammadzada is a student and developer focused on cybersecurity, low-level systems programming, and DevOps/infrastructure.",
+  bio: "I am Nihat Mammadzada, A Computer Engineering student in ADA University heavily focused on digital low-level software, Linux, networking, and cybersecurity.",
   university: "ADA University",
   focus: "Cybersecurity / Systems / DevOps",
-  shell: "bash (simulated)",
-  location: "TODO: Add your location",
+  shell: "bash",
+  location: "Baku",
   skills: {
     focus: ["Cybersecurity", "Systems programming", "DevOps / Infrastructure"],
-    technologies: ["TODO: Add your languages, tools, and technologies"],
+    technologies: [
+    "C / C++",
+    "Python & Bash Scripting",
+    "Linux Administration",
+    "Networking (OSI, TCP/IP, Routing, Subnetting, DNS)",
+    "Active Directory & Windows Internals",
+    "OWASP Top 10",
+    "Docker, Git & CI/CD Pipelines, Ansible, Kubernetes"
+  ],
   },
   files: {
-    "about.txt": "TODO: Replace this with a short introduction about yourself.",
+    "about.txt": "I'm Nihat, a Computer Engineering student at ADA University. I've also completed the Cyber Security program at Holberton School. I've been into Linux, CTFs, networking, and low-level programming since I was a kid. I like understanding how things work under the hood, and I spend much of my time exploring Linux, writing scripts, and figuring out networks. When something breaks or doesn't make sense, I focus on finding a solution and stick with it until I do.",
     "projects/readme.md": [
       "# Projects",
       "",
@@ -21,7 +29,7 @@ const TERMINAL_CONFIG = {
       "",
       "Try `goto projects` to view the project cards.",
     ].join("\n"),
-    ".secret": "You found the hidden file. TODO: Add a fun, non-sensitive message.",
+    ".secret": "My steam account's password: ",
   },
   commands: {
     help: "List available commands",

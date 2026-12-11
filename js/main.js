@@ -134,6 +134,7 @@ function initializeProjectModal() {
   const dotsElement = dialog.querySelector("[data-slider-dots]");
   const countElement = dialog.querySelector("[data-slider-count]");
   const closeButton = dialog.querySelector(".project-modal-close");
+  const youtubeLink = dialog.querySelector("[data-modal-youtube]");
 
   if (
     !titleElement ||
@@ -144,7 +145,8 @@ function initializeProjectModal() {
     !nextButton ||
     !dotsElement ||
     !countElement ||
-    !closeButton
+    !closeButton ||
+    !youtubeLink
   ) {
     console.error("Project modal is missing required content or controls.");
     return;
@@ -218,6 +220,8 @@ function initializeProjectModal() {
     activeIndex = 0;
     titleElement.textContent = title.textContent.trim();
     descriptionElement.textContent = description.textContent.trim();
+    youtubeLink.href = card.dataset.youtube || "#";
+    youtubeLink.hidden = !card.dataset.youtube;
     tagsElement.replaceChildren(
       ...Array.from(card.querySelectorAll(".tag-list li"), (tag) => tag.cloneNode(true)),
     );
@@ -313,12 +317,26 @@ document.addEventListener("DOMContentLoaded", () => {
           return;
         }
 
-        button.setAttribute("aria-expanded", String(!isExpanded));
-        detail.hidden = isExpanded;
-        card.classList.toggle("is-unlocked", !isExpanded);
-        button.innerHTML = isExpanded
-          ? 'Unlock checkpoint <span aria-hidden="true">+</span>'
-          : 'Checkpoint unlocked <span aria-hidden="true">−</span>';
+        const willUnlock = !isExpanded;
+        button.setAttribute("aria-expanded", String(willUnlock));
+        card.classList.toggle("is-unlocked", willUnlock);
+        button.innerHTML = willUnlock
+          ? 'Checkpoint unlocked <span aria-hidden="true">−</span>'
+          : 'Unlock checkpoint <span aria-hidden="true">+</span>';
+
+        if (willUnlock) {
+          detail.hidden = false;
+          window.requestAnimationFrame(() => {
+            detail.classList.add("is-open");
+          });
+        } else {
+          detail.classList.remove("is-open");
+          window.setTimeout(() => {
+            if (button.getAttribute("aria-expanded") === "false") {
+              detail.hidden = true;
+            }
+          }, 380);
+        }
 
         const unlockedCount = questButtons.filter(
           (questButton) => questButton.getAttribute("aria-expanded") === "true",
