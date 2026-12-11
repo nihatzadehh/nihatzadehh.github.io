@@ -117,6 +117,87 @@ function initializeMobileStickyFallback() {
   window.addEventListener("resize", scheduleHeroPositionUpdate);
 }
 
+function initializePortfolioData() {
+  const homeData = window.PORTFOLIO_HOME_DATA;
+  const aboutData = window.PORTFOLIO_ABOUT_DATA;
+  const projectsData = window.PORTFOLIO_PROJECTS_DATA;
+
+  if (homeData) {
+    const title = document.querySelector("#home-title");
+    const heroCopy = document.querySelector(".hero-copy");
+    if (title) {
+      title.replaceChildren(
+        document.createTextNode(`${homeData.firstName} `),
+      );
+      const accent = document.createElement("span");
+      accent.className = "accent-text";
+      accent.textContent = homeData.lastName;
+      title.append(accent);
+    }
+    if (heroCopy) {
+      heroCopy.textContent = homeData.heroCopy;
+    }
+  }
+
+  if (aboutData) {
+    const aboutIntro = document.querySelector("#about .section-intro");
+    if (aboutIntro) {
+      aboutIntro.textContent = aboutData.intro;
+    }
+
+    const questCards = Array.from(document.querySelectorAll(".quest-card"));
+    questCards.forEach((card, index) => {
+      const quest = aboutData.quests[index];
+      if (!quest) {
+        return;
+      }
+      const number = card.querySelector(".quest-number");
+      const title = card.querySelector("h4");
+      const summary = card.querySelector(".quest-summary");
+      const detail = card.querySelector(".quest-detail");
+      if (number) number.textContent = quest.number;
+      if (title) title.textContent = quest.title;
+      if (summary) summary.textContent = quest.summary;
+      if (detail) detail.textContent = quest.detail;
+    });
+  }
+
+  if (Array.isArray(projectsData)) {
+    const cards = Array.from(document.querySelectorAll(".project-card"));
+    cards.forEach((card, index) => {
+      const project = projectsData[index];
+      if (!project) {
+        return;
+      }
+      const indexLabel = card.querySelector(".project-index");
+      const image = card.querySelector(".project-image");
+      const title = card.querySelector("h3");
+      const summary = card.querySelector(".project-placeholder");
+      const detail = card.querySelector(".project-details p");
+      const tags = card.querySelector(".tag-list");
+
+      if (indexLabel) indexLabel.textContent = project.index;
+      if (image) {
+        image.src = project.image;
+        image.alt = project.imageAlt;
+      }
+      if (title) title.textContent = project.title;
+      if (summary) summary.textContent = project.summary;
+      if (detail) detail.textContent = project.detail;
+      if (tags) {
+        tags.replaceChildren(...project.tags.map((tagText) => {
+          const tag = document.createElement("li");
+          tag.textContent = tagText;
+          return tag;
+        }));
+      }
+      card.dataset.images = project.image;
+      card.dataset.youtube = project.youtube;
+      card.setAttribute("aria-label", `Open ${project.title} details`);
+    });
+  }
+}
+
 function initializeProjectModal() {
   const dialog = document.querySelector("[data-project-modal]");
   const cards = Array.from(document.querySelectorAll(".project-card"));
@@ -268,6 +349,7 @@ document.addEventListener("DOMContentLoaded", () => {
   resetPageScroll();
   initializeMobileStickyFallback();
   initializeSectionScrollSpy();
+  initializePortfolioData();
 
   document.querySelectorAll('a[href="#home"]').forEach((link) => {
     link.addEventListener("click", (event) => {

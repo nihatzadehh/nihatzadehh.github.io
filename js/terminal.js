@@ -1,44 +1,38 @@
 "use strict";
 
+const HOME_DATA = window.PORTFOLIO_HOME_DATA || {};
+const ABOUT_DATA = window.PORTFOLIO_ABOUT_DATA || {};
+const PROJECTS_DATA = window.PORTFOLIO_PROJECTS_DATA || [];
+
+const PROJECT_README = PROJECTS_DATA.length
+  ? [
+      "# Projects",
+      "",
+      ...PROJECTS_DATA.flatMap((project) => [
+        `## ${project.title}`,
+        project.summary,
+        `Key takeaway: ${project.takeaway}`,
+        "",
+      ]),
+      "Try `goto projects` to view the project cards.",
+    ].join("\n")
+  : "Try `goto projects` to view the project cards.";
+
 const TERMINAL_CONFIG = {
   user: "visitor",
   host: "nihat",
-  bio: "I am Nihat Mammadzada, A Computer Engineering student in ADA University heavily focused on digital low-level software, Linux, networking, and cybersecurity.",
-  university: "ADA University",
-  focus: "Cybersecurity / Systems / DevOps",
-  shell: "bash",
-  location: "Baku",
-  skills: {
-    focus: ["Cybersecurity", "Systems programming", "DevOps / Infrastructure"],
-    technologies: [
-    "C / C++",
-    "Python & Bash Scripting",
-    "Linux Administration",
-    "Networking (OSI, TCP/IP, Routing, Subnetting, DNS)",
-    "Active Directory & Windows Internals",
-    "OWASP Top 10",
-    "Docker, Git & CI/CD Pipelines, Ansible, Kubernetes"
-  ],
+  bio: HOME_DATA.bio || "I am Nihat Mammadzada, a Computer Engineering student.",
+  university: HOME_DATA.university || "ADA University",
+  focus: HOME_DATA.focus || "Cybersecurity / Systems / DevOps",
+  shell: HOME_DATA.shell || "bash",
+  location: HOME_DATA.location || "Baku",
+  skills: ABOUT_DATA.skills || {
+    focus: [],
+    technologies: [],
   },
   files: {
-    "about.txt": "I'm Nihat, a Computer Engineering student at ADA University. I've also completed the Cyber Security program at Holberton School. I've been into Linux, CTFs, networking, and low-level programming since I was a kid. I like understanding how things work under the hood, and I spend much of my time exploring Linux, writing scripts, and figuring out networks. When something breaks or doesn't make sense, I focus on finding a solution and stick with it until I do.",
-    "projects/readme.md": [
-      "# Projects",
-      "",
-      "## Project 1: Logic Gates / Circuits",
-      "Built NOT, AND, OR, and XOR gates and transistor circuits on a mini breadboard.",
-      "Key takeaway: Learned hardware Boolean logic and circuit debugging.",
-      "",
-      "## Project 2: Hour of Code",
-      "Taught 6th-grade middle school students how AI works through a hands-on Microsoft Bug Arena project.",
-      "Key takeaway: Learned technical communication and teaching.",
-      "",
-      "## Project 3: Robotics",
-      "Programmed a LEGO Mindstorms EV3 robot in JavaScript with light sensors and a bang-bang algorithm to follow a black line.",
-      "Key takeaway: Learned sensor feedback loops and real-time control.",
-      "",
-      "Try `goto projects` to view the project cards.",
-    ].join("\n"),
+    "about.txt": ABOUT_DATA.intro || "",
+    "projects/readme.md": PROJECT_README,
     ".secret": "My steam account's password: ",
   },
   commands: {
