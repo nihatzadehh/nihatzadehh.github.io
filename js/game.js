@@ -6,6 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const hud = document.querySelector("[data-firewall-drop-hud]");
   const stopButton = document.querySelector("[data-game-stop]");
   const muteButton = document.querySelector("[data-game-mute]");
+  const musicButton = document.querySelector("[data-game-music]");
   const playAgainButton = document.querySelector("[data-game-play-again]");
   const exitButton = document.querySelector("[data-game-exit]");
   const scoreElement = document.querySelector("[data-game-score]");
@@ -23,6 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
     !hud ||
     !stopButton ||
     !muteButton ||
+    !musicButton ||
     !playAgainButton ||
     !exitButton ||
     !scoreElement ||
@@ -80,20 +82,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const STORAGE_KEY = "firewall-drop-high-score";
   const MUTE_KEY = "firewall-drop-muted";
+  const MUSIC_MUTE_KEY = "firewall-drop-music-muted";
   let score = 0;
   let successfulActions = 0;
   let highScore = readHighScore();
   let running = false;
   let muted = localStorage.getItem(MUTE_KEY) === "true";
+  let musicMuted = localStorage.getItem(MUSIC_MUTE_KEY) === "true";
   let frameId = 0;
   let spawnTimer = 0;
   let bannerTimer = 0;
   let lastFrameTime = 0;
   let packets = [];
   let audioContext = null;
+  const backgroundMusic = new Audio("assets/audio/music.mp3");
+  backgroundMusic.loop = true;
+  backgroundMusic.preload = "auto";
+  backgroundMusic.volume = 0.28;
 
   updateHud();
   updateMuteButton();
+  updateMusicMuteButton();
 
   function readHighScore() {
     const saved = Number.parseInt(localStorage.getItem(STORAGE_KEY) || "0", 10);
@@ -111,6 +120,12 @@ document.addEventListener("DOMContentLoaded", () => {
     muteButton.setAttribute("aria-label", muted ? "Unmute game sounds" : "Mute game sounds");
   }
 
+  function updateMusicMuteButton() {
+    musicButton.textContent = musicMuted ? "Music Off" : "Music";
+    musicButton.setAttribute("aria-pressed", String(musicMuted));
+    musicButton.setAttribute("aria-label", musicMuted ? "Unmute background music" : "Mute background music");
+  }
+
   function getAudioContext() {
     if (!audioContext) {
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -125,6 +140,18 @@ document.addEventListener("DOMContentLoaded", () => {
     return audioContext;
   }
 
+  function startMusic() {
+    if (musicMuted || !running) return;
+    if (backgroundMusic.ended) {
+      backgroundMusic.currentTime = 0;
+    }
+    backgroundMusic.play().catch(() => {});
+  }
+
+  function stopMusic() {
+    backgroundMusic.pause();
+  }
+
   function playDropSound() {
     if (muted) return;
     const context = getAudioContext();
@@ -135,7 +162,7 @@ document.addEventListener("DOMContentLoaded", () => {
     oscillator.type = "square";
     oscillator.frequency.setValueAtTime(680, context.currentTime);
     oscillator.frequency.exponentialRampToValueAtTime(920, context.currentTime + 0.055);
-    gain.gain.setValueAtTime(0.06, context.currentTime);
+    gain.gain.setValueAtTime(0.04, context.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + 0.07);
     oscillator.connect(gain).connect(context.destination);
     oscillator.start();
@@ -152,7 +179,7 @@ document.addEventListener("DOMContentLoaded", () => {
     oscillator.type = "sine";
     oscillator.frequency.setValueAtTime(440, context.currentTime);
     oscillator.frequency.exponentialRampToValueAtTime(520, context.currentTime + 0.09);
-    gain.gain.setValueAtTime(0.035, context.currentTime);
+    gain.gain.setValueAtTime(0.025, context.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + 0.12);
     oscillator.connect(gain).connect(context.destination);
     oscillator.start();
@@ -169,7 +196,7 @@ document.addEventListener("DOMContentLoaded", () => {
     oscillator.type = "sawtooth";
     oscillator.frequency.setValueAtTime(170, context.currentTime);
     oscillator.frequency.exponentialRampToValueAtTime(65, context.currentTime + 0.38);
-    gain.gain.setValueAtTime(0.09, context.currentTime);
+    gain.gain.setValueAtTime(0.065, context.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + 0.42);
     oscillator.connect(gain).connect(context.destination);
     oscillator.start();
@@ -306,7 +333,7 @@ document.addEventListener("DOMContentLoaded", () => {
     bannerTimer = window.setTimeout(() => {
       banner.classList.add("is-fading");
       window.setTimeout(() => banner.remove(), 320);
-    }, 1100);
+    }, 2000);
   }
 
   function startGame() {
@@ -325,6 +352,7 @@ document.addEventListener("DOMContentLoaded", () => {
     updateHud();
     getAudioContext();
     showStartBanner();
+    startMusic();
 
     frameId = window.requestAnimationFrame(gameLoop);
     scheduleSpawn();
@@ -335,6 +363,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     running = false;
     window.clearTimeout(spawnTimer);
+    stopMusic();
     if (frameId) window.cancelAnimationFrame(frameId);
     playErrorSound();
 
@@ -360,6 +389,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function stopGame() {
     running = false;
     window.clearTimeout(spawnTimer);
+    stopMusic();
     window.clearTimeout(bannerTimer);
     document.querySelector("[data-game-start-banner]")?.remove();
     if (frameId) window.cancelAnimationFrame(frameId);
@@ -379,6 +409,17 @@ document.addEventListener("DOMContentLoaded", () => {
     muted = !muted;
     localStorage.setItem(MUTE_KEY, String(muted));
     updateMuteButton();
+  });
+
+  musicButton.addEventListener("click", () => {
+    musicMuted = !musicMuted;
+    localStorage.setItem(MUSIC_MUTE_KEY, String(musicMuted));
+    updateMusicMuteButton();
+    if (musicMuted) {
+      stopMusic();
+    } else if (running) {
+      startMusic();
+    }
   });
 
   window.addEventListener("keydown", (event) => {
