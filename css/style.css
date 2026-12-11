@@ -247,16 +247,20 @@ button:focus-visible {
   isolation: isolate;
   overflow: clip;
   display: flex;
+  box-sizing: border-box;
   min-height: 100vh;
-  height: auto;
+  min-height: 100svh;
+  height: 100svh;
   align-items: flex-start;
-  padding-block: clamp(1.5rem, 5vh, 4rem);
+  padding: calc(var(--header-height) + 28px) 0 24px;
 }
 
 .hero .home-stack {
   width: min(var(--container-width), calc(100% - 3rem));
   max-width: var(--container-width);
-  margin-block: auto;
+  height: 100%;
+  margin-block: 0;
+  grid-template-rows: minmax(0, 1fr) auto;
 }
 
 .hero::before,
@@ -480,7 +484,8 @@ html.has-animations .reveal.is-visible {
 
 .terminal-card {
   width: 100%;
-  max-height: calc(100dvh - 160px);
+  min-height: 0;
+  max-height: clamp(140px, calc(100svh - 380px), 250px);
   padding: 1.2rem;
   overflow: hidden;
   border: 1px solid var(--color-border);
@@ -2254,23 +2259,26 @@ html.firewall-game-active .portfolio-main {
     position: sticky;
     z-index: 1;
     top: 0;
-    min-height: 100vh;
+    box-sizing: border-box;
     min-height: 100svh;
-    height: auto;
+    height: 100svh;
     align-items: flex-start;
-    padding-top: 72px;
+    padding-top: 92px;
     padding-bottom: 1.25rem;
+    overflow: hidden;
   }
 
   .home-stack {
     width: min(var(--container-width), calc(100% - 2rem));
     max-width: var(--container-width);
+    height: auto;
+    grid-template-rows: none;
     gap: 1rem;
   }
 
   .terminal-card {
     display: flex;
-    max-height: min(230px, calc(100svh - 170px));
+    max-height: clamp(150px, calc(100svh - 170px), 230px);
     flex-direction: column;
     overflow: hidden;
     padding: 0.8rem;

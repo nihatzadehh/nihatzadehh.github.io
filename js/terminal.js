@@ -354,6 +354,56 @@ document.addEventListener("DOMContentLoaded", () => {
 
   terminal.addEventListener("click", () => input.focus());
 
+  function dispatchTerminalScrollState(active) {
+    window.dispatchEvent(new CustomEvent(
+      active ? "terminal-scroll-start" : "terminal-scroll-end",
+    ));
+  }
+
+  terminal.addEventListener("wheel", (event) => {
+    const outputCanScroll = output.scrollHeight > output.clientHeight + 1;
+    const delta = event.deltaMode === 1
+      ? event.deltaY * 16
+      : event.deltaMode === 2
+        ? event.deltaY * output.clientHeight
+        : event.deltaY;
+
+    dispatchTerminalScrollState(true);
+    event.preventDefault();
+    event.stopPropagation();
+
+    if (outputCanScroll) {
+      output.scrollTop += delta;
+    }
+
+    dispatchTerminalScrollState(false);
+  }, { passive: false });
+
+  let terminalTouchY = null;
+
+  terminal.addEventListener("touchstart", (event) => {
+    const touch = event.touches[0];
+    terminalTouchY = touch ? touch.clientY : null;
+  }, { passive: true });
+
+  terminal.addEventListener("touchmove", (event) => {
+    const touch = event.touches[0];
+    if (!touch || terminalTouchY === null) {
+      return;
+    }
+
+    dispatchTerminalScrollState(true);
+    event.preventDefault();
+    event.stopPropagation();
+    output.scrollTop += terminalTouchY - touch.clientY;
+    terminalTouchY = touch.clientY;
+  }, { passive: false });
+
+  terminal.addEventListener("touchend", () => {
+    terminalTouchY = null;
+    dispatchTerminalScrollState(false);
+  }, { passive: true });
+
   input.addEventListener("input", () => {
     input.style.setProperty(
       "--terminal-input-length",

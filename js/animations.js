@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let pointerPosition = null;
 
     hero.addEventListener("pointermove", (event) => {
-      if (event.pointerType === "touch") {
+      if (event.pointerType === "touch" || event.target.closest("[data-terminal]")) {
         return;
       }
 

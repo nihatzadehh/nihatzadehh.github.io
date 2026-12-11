@@ -15,6 +15,39 @@ function resetPageScroll() {
   window.scrollTo(0, 0);
 }
 
+function initializeTerminalScrollIsolation() {
+  let terminalScrollLocked = false;
+  let lockTimeout = null;
+
+  function setTerminalScrollLock(active) {
+    if (lockTimeout) {
+      window.clearTimeout(lockTimeout);
+    }
+
+    terminalScrollLocked = active;
+    if (active) {
+      lockTimeout = null;
+      terminalScrollLocked = true;
+      return;
+    }
+
+    terminalScrollLocked = true;
+    lockTimeout = window.setTimeout(() => {
+      terminalScrollLocked = false;
+      lockTimeout = null;
+    }, 180);
+  }
+
+  window.addEventListener("terminal-scroll-start", () => {
+    setTerminalScrollLock(true);
+  });
+  window.addEventListener("terminal-scroll-end", () => {
+    setTerminalScrollLock(false);
+  });
+
+  window.isTerminalScrollLocked = () => terminalScrollLocked;
+}
+
 function initializeSectionScrollSpy() {
   const sections = Array.from(document.querySelectorAll(".spa-section[id]"));
   const sectionLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
@@ -24,6 +57,10 @@ function initializeSectionScrollSpy() {
   }
 
   function updateActiveSection() {
+    if (window.isTerminalScrollLocked && window.isTerminalScrollLocked()) {
+      return;
+    }
+
     let activeSectionId = "home";
 
     if (window.scrollY >= 100) {
@@ -73,42 +110,15 @@ function initializeMobileStickyFallback() {
     return;
   }
 
-  const mobileViewport = window.matchMedia("(max-width: 768px)");
-  let appliedOffset = 0;
-  let frameRequested = false;
-
   function updateHeroPosition() {
-    frameRequested = false;
-
-    if (!mobileViewport.matches) {
-      if (appliedOffset !== 0) {
-        hero.style.removeProperty("transform");
-        appliedOffset = 0;
-      }
+    if (window.isTerminalScrollLocked && window.isTerminalScrollLocked()) {
       return;
     }
 
-    const naturalTop = hero.getBoundingClientRect().top - appliedOffset;
-    const nextOffset = Math.max(0, -naturalTop);
-
-    if (nextOffset === appliedOffset) {
-      return;
-    }
-
-    if (nextOffset === 0) {
-      hero.style.removeProperty("transform");
-    } else {
-      hero.style.transform = `translateY(${nextOffset}px)`;
-    }
-    appliedOffset = nextOffset;
+    hero.style.removeProperty("transform");
   }
 
   function scheduleHeroPositionUpdate() {
-    if (frameRequested) {
-      return;
-    }
-
-    frameRequested = true;
     window.requestAnimationFrame(updateHeroPosition);
   }
 
@@ -347,6 +357,7 @@ function initializeProjectModal() {
 
 document.addEventListener("DOMContentLoaded", () => {
   resetPageScroll();
+  initializeTerminalScrollIsolation();
   initializeMobileStickyFallback();
   initializeSectionScrollSpy();
   initializePortfolioData();
