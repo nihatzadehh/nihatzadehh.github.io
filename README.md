@@ -39,8 +39,6 @@ nihatzadehh.github.io/
 └── README.md
 ```
 
-> **Note:** Make sure to remove any leftover Windows Zone.Identifier files (such as `music.mp3:Zone.Identifier`) before committing and pushing to GitHub.
-
 ## Local Setup
 
 1. Clone the repository:
@@ -52,7 +50,3 @@ nihatzadehh.github.io/
 ## Deployment
 
 Hosted as a static site via **GitHub Pages** from the repository branch configured in **Settings → Pages**.
-
-## AI Assistance & Workflow
-
-Developed iteratively using AI coding assistance in VS Code with regular `git add`, `git commit`, and `git push` checkpoints. Exported chat logs are maintained separately for submission.
